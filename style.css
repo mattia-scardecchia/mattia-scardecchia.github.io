@@ -19,11 +19,11 @@
 }
 
 * { box-sizing: border-box; }
-/* Sizes below are in rem, so the whole page grows with the window, from 100% (phones, small tablets) to 175%. Width: 150% at
+/* Sizes below are in rem, so the whole page grows with the window, from 100% (phones, tablets) to 150%. Width: 125% at
    1728px. Height: a window is at least 40rem tall (2.5vh), so that the header, the bio and the title of the publications fit in
    the first screen. Zooming in shrinks the window in CSS pixels, so its first steps change little; the 100% floor makes zoom
    work in full beyond them. */
-html { font-size: clamp(100%, min(50% + 0.926vw, 2.5vh), 175%); -webkit-text-size-adjust: 100%; }
+html { font-size: clamp(100%, min(50% + 0.694vw, 2.5vh), 150%); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--bg);
