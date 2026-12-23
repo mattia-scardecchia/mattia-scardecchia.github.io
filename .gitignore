@@ -1,3 +1,4 @@
 CHECKOUT.md
 .DS_Store
 .claude/
+__pycache__/
