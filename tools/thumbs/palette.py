@@ -1,4 +1,5 @@
-"""The palette of the drawn thumbnails. To change it, add an entry to PALETTES, name it in ACTIVE and run build.py.
+"""The palette of the drawn thumbnails. To change it, add an entry to PALETTES, name it in ACTIVE and run build.py;
+then set --text in style.css to the new `ink`, which is also the color of the page's text in light mode.
 
 A palette has one dark `ink` (outlines, plain arrows, text) and five families, named by use and not by hue, so that the
 drawings do not change with it. A family has three steps:

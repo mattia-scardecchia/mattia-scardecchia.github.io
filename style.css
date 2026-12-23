@@ -1,6 +1,6 @@
 :root {
   --bg: #ffffff;
-  --text: #1f2328;
+  --text: #011c44; /* the ink of tools/thumbs/palette.py: change them together */
   --muted: #636c76;
   --rule: #e4e7eb;
   --link: #0b5cad;
