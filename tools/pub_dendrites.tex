@@ -1,0 +1,101 @@
+% 4:3 homepage thumbnail of the paper's model: panels A (the dendritic neuron) and B (the chain of modules) of its
+% Fig. 1, redrawn from the paper's figures/src/fig_model.tex with less detail and larger text, to read at 220 px.
+%
+% Build, from the repository root (text becomes outlines, so the SVG needs no fonts):
+%   pdflatex -output-directory=/tmp tools/pub_dendrites.tex
+%   pdftocairo -svg /tmp/pub_dendrites.pdf images/pub-dendrites.svg
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{stix}
+\usetikzlibrary{arrows.meta, calc}
+
+% Green against violet stays apart under red-green color blindness.
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{faded}{HTML}{B0B0B0}        % silent branch
+\definecolor{inputc}{HTML}{228833}
+\definecolor{labelc}{HTML}{8A3FB0}
+\definecolor{somafill}{HTML}{F5C54A}     % the enlarged neuron, in the chain and in the card
+\definecolor{cardfill}{HTML}{FFF6DC}
+\definecolor{cardedge}{HTML}{DDBB55}
+\definecolor{poolfill}{HTML}{DCE5F0}
+\definecolor{pooledge}{HTML}{8796A8}
+\definecolor{panel}{HTML}{F1F2F4}        % background shared by the thumbnails of the page
+\pgfdeclarelayer{back}\pgfdeclarelayer{beam}
+\pgfsetlayers{back,beam,main}
+
+\begin{document}
+\fontsize{10}{12}\selectfont
+\begin{tikzpicture}[x=1cm, y=1cm,
+    >={Stealth[round, length=1.7mm, width=1.5mm]},
+    wire/.style={line width=1pt, rounded corners=1.1mm, line cap=round},
+    dend/.style={line width=1.1pt, line cap=round},
+    neuron/.style={circle, draw=ink, line width=0.8pt, fill=white, inner sep=0pt, minimum size=4mm},
+    small neuron/.style={neuron, line width=0.6pt, minimum size=1.75mm},
+    unit/.style={circle, line width=0.6pt, inner sep=0pt, minimum size=1.8mm},
+    icon/.style={line width=0.7pt, rounded corners=0.7mm, fill=white},
+    word/.style={font=\fontsize{9.5}{11}\selectfont, inner sep=0pt, anchor=base},
+  ]
+  \useasboundingbox (0, 0) rectangle (6, 4.5);
+  \begin{pgfonlayer}{back}\fill[panel] (0, 0) rectangle (6, 4.5);\end{pgfonlayer}
+
+  % ---- The chain. The label line (y = 4.24) and the input line (2.40) are at the same distance from it, and every
+  % arrow into a module or into the soma is 0.34 long.
+  % Module: #1 abscissa of the center, #2 name, #3 rotation of its neurons. The rotation of m3 brings its neuron 1 to
+  % the lower right, where the beam to the card stays clear of the input arrow.
+  \newcommand{\module}[3]{%
+    \begin{pgfonlayer}{back}
+    \node[circle, fill=poolfill, draw=pooledge!45!poolfill, line width=0.4pt, minimum size=1.12cm, inner sep=0pt] at (#1, 3.32) {};
+    \end{pgfonlayer}
+    \foreach \k/\ang/\rad in {1/180/0.69, 2/140/0.56, 3/100/0.73, 4/58/0.64, 5/15/0.73, 6/330/0.58, 7/285/0.73, 8/235/0.62}
+      \coordinate (#2\k) at ($(#1, 3.32)+(\ang+#3:\rad*0.56)$);
+    \foreach \a/\b/\bend in {1/4/10, 1/7/-15, 2/5/0, 2/6/12, 3/8/-10, 3/6/0, 4/7/8, 5/8/0, 2/3/0, 6/7/-20}
+      \draw[pooledge, line width=0.55pt] (#2\a) to[bend left=\bend] (#2\b);
+    \foreach \k in {1, ..., 8} \node[small neuron] at (#2\k) {};
+  }
+  \module{1.27}{m1}{20}
+  \module{2.95}{m2}{90}
+  \module{4.63}{m3}{130}
+  \node[small neuron, fill=somafill] (zoomed) at (m31) {};
+  \draw[wire, ->] (1.86, 3.32) -- (2.36, 3.32);
+  \draw[wire, ->] (3.54, 3.32) -- (4.04, 3.32);
+
+  \draw[wire, labelc, ->] (5.03, 4.24) -| (1.27, 3.90);
+  \foreach \x in {2.95, 4.63} \draw[wire, labelc, ->] (\x, 4.24) -- (\x, 3.90);
+  \foreach \k/\g in {0/0, 1/0, 2/100, 3/0} \node[unit, draw=labelc, fill=labelc!\g] at (5.16+0.225*\k, 4.24) {};
+  \node[word, text=labelc] at (5.4975, 3.84) {Label};
+
+  \draw[wire, inputc, ->] (0.97, 2.40) -| (4.63, 2.74);
+  \foreach \x in {1.27, 2.95} \draw[wire, inputc, ->] (\x, 2.40) -- (\x, 2.74);
+  \foreach \k/\g in {0/15, 1/60, 2/35, 3/85} \node[unit, draw=inputc, fill=inputc!\g] at (0.165+0.225*\k, 2.40) {};
+  \node[word, text=inputc] at (0.5025, 2.60) {Input};
+
+  % ---- The card, and the beam from the enlarged neuron to it
+  \begin{pgfonlayer}{back}
+  \draw[cardedge, line width=0.6pt, rounded corners=1.8mm, fill=cardfill] (0.13, 0.12) rectangle (5.87, 2.17);
+  \end{pgfonlayer}
+  \begin{pgfonlayer}{beam}
+  \shade[bottom color=cardfill, top color=somafill!60!cardfill]
+    (4.80, 2.16) -- (zoomed.west) -- (zoomed.east) -- (5.58, 2.16) -- cycle;
+  \draw[cardedge, line width=0.6pt] (4.80, 2.17) -- (zoomed.west) (5.58, 2.17) -- (zoomed.east);
+  \end{pgfonlayer}
+
+  % ---- The dendritic neuron
+  \node[circle, draw=ink, line width=1.1pt, minimum size=10mm, inner sep=0pt, fill=somafill] (soma) at (4.35, 1.145) {$f_i$};
+  % Each branch receives two of the three presynaptic neurons, as in the figure
+  \foreach \n/\y in {1/1.785, 2/1.145, 3/0.505} \coordinate (n\n) at (0.6, \y);
+  \foreach \n/\y in {1/1.785, 2/1.675, 2/1.200, 3/1.070, 2/0.615, 3/0.505}
+    \draw[ink, line width=0.6pt] (n\n) -- (1.95, \y);
+  \foreach \n in {1, 2, 3} \node[neuron] at (n\n) {};
+  % Branch: #1 height, #2 angle at which it enters the soma, #3 color, #4 sign of the branch weight
+  \newcommand{\branch}[4]{%
+    \draw[icon, draw=#3] (1.95, #1-0.25) rectangle (2.65, #1+0.25);
+    \draw[draw=#3, line width=0.9pt] (2.05, #1-#4*0.12) -- (2.30, #1-#4*0.12) -- (2.55, #1+#4*0.16);
+    \draw[dend, draw=#3] (2.65, #1) to[out=0, in=#2] (soma.#2);
+  }
+  \branch{1.785}{150}{ink}{1}
+  \branch{1.145}{180}{faded}{1}
+  \branch{0.505}{210}{ink}{-1}
+  \draw[line width=0.8pt, ->] (soma.-20) .. controls (5.58, 0.845) and (5.58, 1.845) .. (soma.35);    % self-coupling
+  \draw[wire, labelc, ->] (4.35, 2.03) -- (4.35, 1.69);
+  \draw[wire, inputc, ->] (4.35, 0.26) -- (4.35, 0.60);
+\end{tikzpicture}
+\end{document}
