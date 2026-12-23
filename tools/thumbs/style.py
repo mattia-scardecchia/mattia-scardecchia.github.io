@@ -1,7 +1,7 @@
 """The look shared by the drawn thumbnails: one canvas, font, set of line widths and arrowhead, with the colors of palette.py.
 
-The canvas is 220 x 165 units and one unit is one pixel of the page at its normal size, so every length, line width and
-font size below is what the reader sees. Drawings name colors ("ink", "main", "accent1.area"). To deviate, a drawing
+The canvas is 220 x 165 units and one unit is one pixel of the page at its 100% size, so every length, line width and
+font size below is the smallest a reader sees on a desktop; style.css enlarges the page with the window. Drawings name colors ("ink", "main", "accent1.area"). To deviate, a drawing
 passes a hex color, a width or a size of its own. The content of a drawing depends on its paper and is not standardized.
 """
 import matplotlib as mpl
